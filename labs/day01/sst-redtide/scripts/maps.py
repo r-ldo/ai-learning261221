@@ -148,4 +148,4 @@ else:
         cs[0]=ax.contour(s.lon,s.lat,f,levels=np.arange(6,31,2),colors="white",linewidths=0.6)
         vline.set_xdata([day,day]); tline.set_xdata([day,day])
         title.set_text(f"{day:%Y-%m-%d}  해수면 온도와 연안 시설 (흰 선 = 2°C 등온선)")
-        fig.savefig(f"{out}/g{i:03d}.png")
+        fig.savefig(f"{out}/g{i:03d}.png",dpi=int(os.environ.get("DPI","100")))

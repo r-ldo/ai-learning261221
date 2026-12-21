@@ -30,12 +30,22 @@ for name,(x,y) in LOC.items():
             thr=x_.mean()+2*x_.std()
             for t,val in x_[x_>thr].items(): ev.append({"date":t.strftime("%Y-%m-%d"),"var":v,"label":lab,"value":round(float(val),3),"thr":round(float(thr),3)})
     num=df.drop(columns=[c for c in df if df[c].notna().sum()<30])
+    order=["sst"]+[c for c in num.columns if c!="sst"]          # 수온을 맨 앞에
+    num=num[order]
     corr=num.corr(method="spearman").round(2)
+    # 수온 중심: 위성 수온과 각 변수의 상관, 수온이 먼저 오르고 며칠 뒤 반응하는지(시차 0~30일)
+    sstcorr={v:(None if pd.isna(corr.loc["sst",v]) else float(corr.loc["sst",v])) for v in num.columns if v!="sst"}
+    lag={}
+    for v in [c for c in ["clrpla","cyanbtr","totn","totp","no3n","po4p","doxy","salnt"] if c in num]:
+        lag[v]=[None if pd.isna(r) else round(float(r),3) for r in (num["sst"].corr(num[v].shift(-L),method="spearman") for L in range(0,31))]
+    # 계절 효과를 뺀 상관: 30일 이동평균을 뺀 이상값끼리
+    anom=num-num.rolling(31,center=True,min_periods=10).mean()
+    acorr={v:(None if pd.isna(a) else round(float(a),2)) for v,a in anom.corr(method="spearman")["sst"].items() if v!="sst"}
     stations.append({"name":name,"lon":x,"lat":y,"grid":[float(ds.lon[j]),float(ds.lat[i])],
         "sea":sub["ocean_nm"].iloc[0],"dates":[t.strftime("%Y-%m-%d") for t in df.index],
         "series":{v:[None if pd.isna(a) else round(float(a),3) for a in df[v]] for v in df},
         "events":ev,"corr":{"vars":list(corr.columns),"m":[[None if pd.isna(a) else float(a) for a in r] for r in corr.values]},
-        "count":{v:int(df[v].notna().sum()) for v in df}})
+        "count":{v:int(df[v].notna().sum()) for v in df},"sstcorr":sstcorr,"lag":lag,"acorr":acorr})
 ev=[(s_["name"],s_["lon"],s_["lat"],e["date"],e["label"]) for s_ in stations for e in s_["events"]]
 json.dump(ev,open("results/bloom_signals_2024.json","w"),ensure_ascii=False,indent=0)
 # 주간 평균 수온 격자 (지도 애니메이션)
@@ -59,11 +69,15 @@ for c in b.columns[3:]:
 b=b.rename(columns={"water03":"DIN","water04":"DIP","water05":"Chl","water12":"COD","water14":"temp","water16":"sal"})
 INNER=["동천하류","북내항","남항","자갈치시장","감천항","장림","신호","녹산","다대포어시장","다대포항","다대포해수욕장","5부두","부산대교","수영만","민락동","남천만","신항"]
 b=b[b.inspecYy>=2013]; b["g"]=np.where(b.site.isin(INNER),"in","out")
-busan={"rows":[[r.site,r.g,int(r.inspecYy),int(r.inspecQt)]+[None if pd.isna(getattr(r,c)) else float(getattr(r,c)) for c in ["DIN","DIP","Chl","COD","temp","sal"]] for r in b.itertuples()],
+bt={}
+for g,x in b.groupby("g"):
+    bt[g]={v:round(float(x["temp"].corr(x[v],method="spearman")),2) for v in ["DIN","DIP","Chl","COD","sal"]}
+busan={"tempcorr":bt,"rows":[[r.site,r.g,int(r.inspecYy),int(r.inspecQt)]+[None if pd.isna(getattr(r,c)) else float(getattr(r,c)) for c in ["DIN","DIP","Chl","COD","temp","sal"]] for r in b.itertuples()],
        "inner":INNER,"thr":float(b.Chl.quantile(0.9))}
+video="data:video/mp4;base64,"+base64.b64encode(open("results/sst_bloom_2024.mp4","rb").read()).decode() if os.path.exists("results/sst_bloom_2024.mp4") else ""
 mapimg="data:image/png;base64,"+base64.b64encode(open("results/map_aug2024_facilities.png","rb").read()).decode()
 last=st["date"].max().strftime("%Y-%m-%d")
-data={"stations":stations,"grid":grid,"vars":VARS,"sim":sim,"fac":FAC,"busan":busan,"mapimg":mapimg,"wq_last":last,"wq_days":int(st["date"].nunique())}
+data={"stations":stations,"grid":grid,"vars":VARS,"sim":sim,"fac":FAC,"busan":busan,"mapimg":mapimg,"video":video,"wq_last":last,"wq_days":int(st["date"].nunique())}
 tpl=open("scripts/page_template.html",encoding="utf-8").read()
 plib=open(os.path.join(os.path.dirname(plotly.__file__),"package_data","plotly.min.js"),encoding="utf-8").read()
 tpl=tpl.replace('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>','<script>'+plib.replace("</script","<\\/script")+'</script>')

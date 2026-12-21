@@ -44,13 +44,19 @@
   <section class="card">
     <h2>한눈에 보기</h2>
     <div class="kpis">
-      <div class="kpi"><b>1.6배</b><span>부산 하구·항만 안쪽의 용존무기질소(DIN) 중앙값이 바깥 바다보다 높아요 (2013~2023)</span></div>
-      <div class="kpi"><b>12% vs 7%</b><span>클로로필 상위 10% 수준(고농도)이 나온 비율, 안쪽 vs 바깥</span></div>
-      <div class="kpi"><b>23%</b><span>3분기(7~9월) 조사에서 고농도 클로로필이 나온 비율. 1·4분기는 2% 안팎</span></div>
-      <div class="kpi"><b>ρ ≈ 0.4</b><span>클로로필은 수온과 같이 오르고, 영양염과는 오히려 약하게 반대로 움직여요</span></div>
+      <div class="kpi"><b>ρ ≈ −0.9</b><span>수온이 오르면 용존산소가 뚜렷이 줄어요 (2024, 광양만·시화호 3곳)</span></div>
+      <div class="kpi"><b>ρ +0.4~+0.8</b><span>수온이 오르면 인(총인·인산)이 같이 늘어요. 4곳 모두 같은 방향이에요</span></div>
+      <div class="kpi"><b>ρ +0.34~+0.43</b><span>부산 연안: 수온이 오르면 클로로필도 올라요. 고농도 비율은 7~9월 23%로 최고 (2013~2023)</span></div>
+      <div class="kpi"><b>1.6배 · 12% vs 7%</b><span>부산 하구·항만 안쪽은 질소가 1.6배, 고농도 클로로필 비율도 더 높아요</span></div>
     </div>
-    <p class="hint" style="margin-top:10px">읽는 법: 영양염이 많은 안쪽 바다에서 고농도 클로로필(적조 의심)이 더 자주 나오고, 그 시기는 수온이 높은 여름에 몰려요. 클로로필과 영양염이 반대로 움직이는 건, 식물플랑크톤이 늘면서 물속 영양염을 빨아들여 줄이기 때문으로 보여요. 즉 <b>영양염은 바탕 조건, 수온은 방아쇠</b>에 가까운 모습이에요. 다만 측정 지점 분류와 위치는 지명 기준 판단이라 검증이 필요해요.</p>
-    <p class="hint">2024년 매일 자료(마산만·광양만·시화호 4곳)는 결이 조금 달라요. 클로로필·남조류 급증 71일 가운데 여름(6~9월)은 27일이고 봄·가을·겨울에도 자주 나왔어요. 정점별 수온과 클로로필 상관도 −0.27~+0.27로 약해요. 닫힌 만 안에서는 수온보다 영양염, 담수 유입, 조석 같은 다른 요인이 더 크게 작용하는 걸로 보여요. 시화호에서는 클로로필이 오를 때 질산·인산이 뚜렷이 줄어(ρ −0.4~−0.5) 플랑크톤이 영양염을 쓰는 모습이 잘 보여요.</p>
+    <p class="hint" style="margin-top:10px">읽는 법: <b>수온이 계절을 이끌고, 산소와 인이 그 뒤를 바로 따라와요.</b> 따뜻한 바다는 산소를 덜 품고, 여름엔 바닥 퇴적물에서 인이 녹아 나오는 걸로 알려져 있어 적조가 생기기 쉬운 조건이 함께 만들어지는 모습이에요. 부산처럼 열린 연안에서는 클로로필도 수온을 따라 오르고, 영양염이 많은 안쪽 바다에서 고농도가 더 잦아요. <b>영양염은 바탕 조건, 수온은 방아쇠</b>에 가까워요.</p>
+    <p class="hint">조심할 점: 마산만·광양만·시화호 같은 닫힌 만에서는 수온과 클로로필의 상관이 약했어요(−0.27~+0.25). 또 31일 이동평균을 빼서 계절 효과를 덜어내면 대부분의 상관이 |ρ|&lt;0.2로 약해져요. 지금 자료로는 "여름이라서 같이 오른다"와 "수온 때문에 오른다"를 아직 가르지 못해요. 수온이 오른 뒤 며칠 늦게 클로로필이 반응하는 뚜렷한 시차도 보이지 않았어요(4번).</p>
+  </section>
+
+  <section class="card">
+    <h2>2024년 1년 애니메이션</h2>
+    <p class="hint">하루 한 장, 색 범위 4~31°C 고정. 지도 아래는 정점 수온과 클로로필a이고, 검은 세로선이 날짜를 따라가요. 클로로필·남조류가 급증한 날엔 지도와 그래프에 빨간 동그라미가 떠요. 전체 화면(⛶)으로 보면 글자까지 선명해요.</p>
+    <video id="vid" controls loop muted playsinline preload="auto" style="width:100%;max-width:820px;display:block;margin:auto;border-radius:8px;background:#000"></video>
   </section>
 
   <section class="card">
@@ -79,31 +85,47 @@
     <div id="evtable"></div>
   </section>
 
+  <section class="card">
+    <h2>3. 수온이 중심: 수온과 각 변수의 관계 (2024)</h2>
+    <p class="hint">위성 수온(OISST)을 기준으로 다른 변수가 얼마나 같이 움직이는지 정점별로 비교해요(스피어만 ρ). 막대가 오른쪽(+)이면 수온이 오를 때 같이 오르고, 왼쪽(−)이면 반대로 움직여요. "계절 효과 뺀 값"은 31일 이동평균을 뺀 이상값끼리의 상관이라, 여름·겨울이라는 공통 원인을 덜어낸 관계예요.</p>
+    <div class="row"><label>보기 <select id="cmode"><option value="raw">원래 값</option><option value="anom">계절 효과 뺀 값(이상값)</option></select></label></div>
+    <div id="sstbar" class="plot" style="height:460px"></div>
+  </section>
+
   <section class="grid2">
     <div class="card">
-      <h2>3. 변수 간 유사성 (선택 정점)</h2>
-      <p class="hint">스피어만 상관계수예요. 1에 가까우면 같이 오르고, -1에 가까우면 반대로 움직여요. 칸을 누르면 그 두 변수가 위 시계열에 올라가요.</p>
-      <div id="corr" class="plot" style="height:520px"></div>
+      <h2>4. 수온이 오른 뒤 며칠 만에 반응할까?</h2>
+      <p class="hint">선택한 정점에서 "오늘 수온"과 "L일 뒤 변수"의 상관이에요. 곡선이 특정 날짜에서 가장 높거나 낮으면, 그만큼 늦게 반응한다는 뜻이에요. 정점은 2번에서 바꿀 수 있어요.</p>
+      <div id="lag" class="plot" style="height:440px"></div>
     </div>
     <div class="card">
-      <h2>4. 두 변수 산점도</h2>
-      <p class="hint">위에서 고른 변수 A(가로)와 B(세로)를 날짜별로 찍었어요. 색은 월이에요.</p>
-      <div id="sc" class="plot" style="height:520px"></div>
+      <h2>수온 vs 변수 산점도</h2>
+      <p class="hint">가로는 항상 위성 수온, 세로는 2번에서 고른 변수 B예요. 색은 월이에요.</p>
+      <div id="sc" class="plot" style="height:440px"></div>
     </div>
   </section>
 
   <section class="card">
-    <h2>5. 부산 연안: 하구·항만 안쪽 vs 바깥 바다 (2013~2023, 분기별 30곳)</h2>
-    <p class="hint">"공단·하천 가까운 곳에 영양염과 적조 신호가 많은가"를 보는 칸이에요. 안쪽은 하천 하류·항만·내만 17곳(동천하류, 북내항, 남항, 감천항, 장림, 녹산, 다대포 등), 바깥은 해수욕장·외항·개방 연안 13곳이에요(지명 기준 분류).</p>
-    <div class="row"><label>변수 <select id="bvar"><option value="DIN">용존무기질소 DIN (㎍/L)</option><option value="DIP">용존무기인 DIP (㎍/L)</option><option value="Chl">클로로필a (㎍/L)</option><option value="COD">COD (mg/L)</option><option value="sal">염분 (psu)</option></select></label></div>
-    <div class="grid2" style="gap:12px">
-      <div id="bbox" class="plot" style="height:400px"></div>
-      <div id="bq" class="plot" style="height:400px"></div>
-    </div>
+    <details><summary style="cursor:pointer;font-weight:600">전체 상관표 펼쳐 보기 (선택 정점, 수온이 첫 줄)</summary>
+      <p class="hint">칸을 누르면 그 두 변수가 2번 시계열에 올라가요.</p>
+      <div id="corr" class="plot" style="height:560px"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>5. 부산 연안 11년: 수온이 오르면 클로로필도 (2013~2023, 분기별 30곳)</h2>
+    <p class="hint">여기서도 수온을 먼저 봐요. 현장 수온이 높은 분기일수록 클로로필이 높고, 고농도는 7~9월(3분기)에 몰려요. 그다음 하천 하류·항만·내만 17곳(동천하류, 북내항, 남항, 감천항, 장림, 녹산, 다대포 등)과 해수욕장·외항·개방 연안 13곳(지명 기준 분류)을 나눠, 같은 수온에서 안쪽이 더 잘 반응하는지 봐요.</p>
     <div class="grid2" style="gap:12px">
       <div id="btemp" class="plot" style="height:400px"></div>
-      <div id="bsite" class="plot" style="height:400px"></div>
+      <div id="btc" class="plot" style="height:400px"></div>
     </div>
+    <h3 style="margin:18px 0 6px;font-size:15px">안쪽 vs 바깥: 영양염은 바탕 조건</h3>
+    <div class="row"><label>변수 <select id="bvar"><option value="DIN">용존무기질소 DIN (㎍/L)</option><option value="DIP">용존무기인 DIP (㎍/L)</option><option value="Chl">클로로필a (㎍/L)</option><option value="COD">COD (mg/L)</option><option value="sal">염분 (psu)</option></select></label></div>
+    <div class="grid2" style="gap:12px">
+      <div id="bq" class="plot" style="height:400px"></div>
+      <div id="bbox" class="plot" style="height:400px"></div>
+    </div>
+    <div id="bsite" class="plot" style="height:420px"></div>
   </section>
 
   <section class="grid2">
@@ -162,7 +184,7 @@ function mapTraces(k) {
 let frames = G.times.map((t,k) => ({name:t, data:mapTraces(k)}));
 Plotly.newPlot('map', mapTraces(0), {
   font, margin:{l:50,r:20,t:30,b:40},
-  xaxis:{title:'경도(°E)', range:[124,131.5], constrain:'domain'}, yaxis:{title:'위도(°N)', range:[32,38.5], scaleanchor:'x', constrain:'domain'},
+  xaxis:{title:{text:'경도(°E)'}, range:[124,131.5], constrain:'domain'}, yaxis:{title:{text:'위도(°N)'}, range:[32,38.5], scaleanchor:'x', constrain:'domain'},
   legend:{orientation:'h', y:-0.12},
   title:{text:'주 시작일 '+G.times[0], font:{size:14}},
   updatemenus:[{type:'buttons', showactive:false, x:0, y:1.12, xanchor:'left', buttons:[
@@ -185,7 +207,7 @@ function fillVars() {
   const s = byName[selSt.value]; const keep = [selA.value, selB.value];
   [selA, selB].forEach(sel => { sel.innerHTML=''; Object.keys(s.series).forEach(v => { if (s.count[v] >= 30) sel.add(new Option(V[v], v)); }); });
   const has = v => s.count[v] >= 30;
-  selA.value = has(keep[0]) ? keep[0] : (has('sst') ? 'sst' : selA.options[0].value);
+  selA.value = has('sst') ? 'sst' : selA.options[0].value;
   selB.value = has(keep[1]) ? keep[1] : (has('clrpla') ? 'clrpla' : selB.options[Math.min(1,selB.options.length-1)].value);
 }
 const z = arr => { const v = arr.filter(a=>a!==null); const m = v.reduce((a,b)=>a+b,0)/v.length; const sd = Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)||1; return arr.map(a=>a===null?null:(a-m)/sd); };
@@ -204,12 +226,12 @@ function drawTS() {
     tr.push({x:pts.map(p=>p.x), y:pts.map(p=>p.y), text:pts.map(p=>p.t), mode:'markers', name:'적조·녹조 의심',
       yaxis: (!norm && ev.every(e=>e.var===b)) ? 'y2' : 'y', marker:{size:16, color:'rgba(0,0,0,0)', line:{color:'#e53935', width:2.5}}, hovertemplate:'%{text}<extra></extra>'});
   }
-  Plotly.react('ts', tr, {font, margin:{l:60,r:60,t:10,b:40}, legend:{orientation:'h', y:1.12},
-    yaxis:{title: norm ? 'z점수' : V[a]}, yaxis2:{title:V[b], overlaying:'y', side:'right', showgrid:false, visible:!norm},
+  Plotly.react('ts', tr, {font, margin:{l:70,r:70,t:10,b:40}, legend:{orientation:'h', y:1.12},
+    yaxis:{title:{text: norm ? 'z점수' : V[a]}}, yaxis2:{title:{text:V[b]}, overlaying:'y', side:'right', showgrid:false, visible:!norm},
     xaxis:{type:'date'}, hovermode:'x unified'}, {responsive:true});
   const rows = ev.slice().sort((p,q)=>p.date.localeCompare(q.date)).map(e => `<tr><td>${e.date}</td><td>${e.label}</td><td>${V[e.var]}</td><td>${e.value}</td><td>${e.thr}</td></tr>`).join('');
   document.getElementById('evtable').innerHTML = ev.length
-    ? `<p class="hint" style="margin-top:12px">이 정점의 의심일 ${ev.length}일</p><table><tr><th>날짜</th><th>신호</th><th>변수</th><th>값</th><th>기준(평균+2σ)</th></tr>${rows}</table>`
+    ? `<p class="hint" style="margin-top:12px">이 정점의 의심일 ${ev.length}일 (표는 스크롤)</p><div style="max-height:260px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px"><table><tr><th>날짜</th><th>신호</th><th>변수</th><th>값</th><th>기준(평균+2σ)</th></tr>${rows}</table></div>`
     : '<p class="hint" style="margin-top:12px">이 정점에는 평균+2σ를 넘는 급증일이 없어요.</p>';
   drawSC();
 }
@@ -226,12 +248,12 @@ function drawCorr() {
   });
 }
 function drawSC() {
-  const s = byName[selSt.value], a = selA.value, b = selB.value;
+  const s = byName[selSt.value], a = 'sst', b = selB.value;
   const xs=[], ys=[], cs=[], ds=[];
   s.dates.forEach((d,i) => { const x=s.series[a][i], y=s.series[b][i]; if (x!==null && y!==null) { xs.push(x); ys.push(y); cs.push(+d.slice(5,7)); ds.push(d); } });
-  Plotly.react('sc', [{x:xs, y:ys, text:ds, mode:'markers', marker:{size:7, color:cs, colorscale:TURBO, cmin:1, cmax:12, colorbar:{title:'월', len:.8}, opacity:.85},
+  Plotly.react('sc', [{x:xs, y:ys, text:ds, mode:'markers', marker:{size:7, color:cs, colorscale:TURBO, cmin:1, cmax:12, colorbar:{title:{text:'월'}, len:.8}, opacity:.85},
     hovertemplate:'%{text}<br>'+V[a]+' %{x}<br>'+V[b]+' %{y}<extra></extra>'}],
-    {font, margin:{l:60,r:10,t:10,b:50}, xaxis:{title:V[a]}, yaxis:{title:V[b]}}, {responsive:true});
+    {font, margin:{l:60,r:10,t:10,b:50}, xaxis:{title:{text:V[a]}}, yaxis:{title:{text:V[b]}}}, {responsive:true});
 }
 function drawSim() {
   const m = DATA.sim;
@@ -239,11 +261,34 @@ function drawSim() {
     text:m.m.map(r=>r.map(v=>v===null?'':v.toFixed(2))), texttemplate:'%{text}', hovertemplate:'%{y} ↔ %{x}<br>ρ = %{z}<extra></extra>'}],
     {font, margin:{l:90,r:10,t:10,b:90}, yaxis:{autorange:'reversed'}}, {responsive:true});
 }
-selSt.onchange = () => { fillVars(); drawTS(); drawCorr(); };
+selSt.onchange = () => { fillVars(); drawTS(); drawCorr(); drawLag(); };
+const SHORT = {wtrtmp:'현장 수온',salnt:'염분',doxy:'용존산소',clrpla:'클로로필a',totn:'총질소',totp:'총인',no3n:'질산성질소',nh4n:'암모니아성질소',po4p:'인산성인',cyanbtr:'남조류',choxdm:'COD',prcpt_qy:'강수량',ph_dnsty:'pH',trbdty:'탁도'};
+const SCOL = ['#d81b60','#8e24aa','#1e88e5','#43a047','#fb8c00','#6d4c41'];
+function drawSSTBar() {
+  const mode = document.getElementById('cmode').value;
+  const st = S.filter(s => s.count.clrpla >= 30);
+  const vars = ['clrpla','cyanbtr','totn','totp','no3n','nh4n','po4p','doxy','salnt','choxdm'].filter(v => st.some(s => s.sstcorr[v] !== undefined && s.sstcorr[v] !== null));
+  const tr = st.map((s,i) => ({type:'bar', orientation:'h', name:s.name, y:vars.map(v=>SHORT[v]||v),
+    x:vars.map(v => { const o = mode==='anom' ? s.acorr : s.sstcorr; return o[v]===undefined ? null : o[v]; }),
+    marker:{color:SCOL[i%SCOL.length]}, hovertemplate:s.name+'<br>수온 ↔ %{y}<br>ρ = %{x}<extra></extra>'}));
+  Plotly.react('sstbar', tr, {font, barmode:'group', margin:{l:110,r:20,t:10,b:45}, xaxis:{title:{text:'위성 수온과의 상관 ρ'}, range:[-1,1], zeroline:true, zerolinewidth:2},
+    yaxis:{autorange:'reversed'}, legend:{orientation:'h', y:1.08}, shapes:[{type:'rect',xref:'x',yref:'paper',x0:-0.2,x1:0.2,y0:0,y1:1,fillcolor:'rgba(0,0,0,0.05)',line:{width:0}}],
+    annotations:[{x:0,y:1.0,xref:'x',yref:'paper',text:'약한 관계(|ρ|<0.2)',showarrow:false,font:{size:10,color:'#888'},yanchor:'bottom'}]}, {responsive:true, displayModeBar:false});
+}
+function drawLag() {
+  const s = byName[selSt.value];
+  const tr = Object.entries(s.lag).map(([v,arr],i) => ({x:[...Array(arr.length).keys()], y:arr, mode:'lines', name:SHORT[v]||v,
+    line:{width: v==='clrpla'?3.5:1.6, color: v==='clrpla' ? '#e53935' : undefined}, hovertemplate:(SHORT[v]||v)+'<br>%{x}일 뒤 ρ = %{y}<extra></extra>'}));
+  Plotly.react('lag', tr, {font, margin:{l:55,r:10,t:30,b:45}, title:{text:s.name+': 오늘 수온 ↔ L일 뒤 변수', font:{size:13}},
+    xaxis:{title:{text:'시차 L (일)'}}, yaxis:{title:{text:'ρ'}, range:[-1,1], zeroline:true}, legend:{orientation:'h', y:-0.25}}, {responsive:true, displayModeBar:false});
+}
+document.getElementById('cmode').onchange = drawSSTBar;
+document.querySelector('details').addEventListener('toggle', e => { if (e.target.open) { drawCorr(); Plotly.Plots.resize('corr'); } });
 selA.onchange = selB.onchange = selN.onchange = drawTS;
 const first = S.find(s => s.count.clrpla >= 30) || S[0];
-selSt.value = first.name; fillVars(); drawTS(); drawCorr(); drawSim();
+selSt.value = first.name; fillVars(); drawTS(); drawCorr(); drawSim(); drawSSTBar(); drawLag();
 document.getElementById('mapimg').src = DATA.mapimg;
+if (DATA.video) document.getElementById('vid').src = DATA.video;
 document.getElementById('cov').textContent = `수질 자료: 2024-01-01 ~ ${DATA.wq_last} 중 ${DATA.wq_days}일`;
 document.getElementById('covnote').innerHTML = `2024년 수질 자료는 1월 1일부터 ${DATA.wq_last}까지 ${DATA.wq_days}일, 매일 자료예요. 단, 마산봉암·마산양덕·시화반월은 클로로필 측정값이 없어 시계열 비교에서 빠져요.`;
 
@@ -256,21 +301,28 @@ function drawBusan() {
   Plotly.react('bbox', box, {font, title:{text:lab+' 분포', font:{size:13}}, margin:{l:50,r:10,t:40,b:40}, showlegend:false, yaxis:{type: v==='sal'?'linear':'log', dtick: v==='sal'?null:1, title:lab}}, {responsive:true, displayModeBar:false});
   const q = ['in','out'].map(g => ({type:'bar', name:GL[g], marker:{color:GC[g]}, x:['1분기','2분기','3분기','4분기'],
     y:[1,2,3,4].map(Q => { const rr = B.rows.filter(r=>r[1]===g && r[3]===Q && r[6]!==null); return rr.length ? +(100*rr.filter(r=>r[6]>B.thr).length/rr.length).toFixed(1) : null; })}));
-  Plotly.react('bq', q, {font, barmode:'group', title:{text:`고농도 클로로필(>${B.thr.toFixed(1)}㎍/L, 상위 10%) 비율`, font:{size:13}}, margin:{l:50,r:10,t:40,b:70}, yaxis:{title:'%'}, legend:{orientation:'h', y:-0.15}}, {responsive:true, displayModeBar:false});
+  Plotly.react('bq', q, {font, barmode:'group', title:{text:`고농도 클로로필(>${B.thr.toFixed(1)}㎍/L, 상위 10%) 비율`, font:{size:13}}, margin:{l:50,r:10,t:40,b:70}, yaxis:{title:{text:'%'}}, legend:{orientation:'h', y:-0.15}}, {responsive:true, displayModeBar:false});
 }
 function drawBusanStatic() {
   const sc = ['in','out'].map(g => { const rr = B.rows.filter(r=>r[1]===g && r[6]!==null && r[8]!==null);
     return {type:'scatter', mode:'markers', name:GL[g], x:rr.map(r=>r[8]), y:rr.map(r=>r[6]), text:rr.map(r=>`${r[0]} ${r[2]}년 ${r[3]}분기`), marker:{color:GC[g], size:6, opacity:.6}, hovertemplate:'%{text}<br>수온 %{x}°C<br>클로로필 %{y}㎍/L<extra></extra>'}; });
-  Plotly.newPlot('btemp', sc, {font, title:{text:'수온이 높을수록 클로로필도 높아요', font:{size:13}}, margin:{l:50,r:10,t:40,b:90}, xaxis:{title:'현장 수온(°C)'}, yaxis:{title:'클로로필a(㎍/L, 로그)', type:'log', dtick:1}, legend:{orientation:'h', y:-0.22}}, {responsive:true, displayModeBar:false});
+  Plotly.newPlot('btemp', sc, {font, title:{text:'수온이 높을수록 클로로필도 높아요', font:{size:13}}, margin:{l:50,r:10,t:40,b:90}, xaxis:{title:{text:'현장 수온(°C)'}}, yaxis:{title:{text:'클로로필a(㎍/L, 로그)'}, type:'log', dtick:1}, legend:{orientation:'h', y:-0.22}}, {responsive:true, displayModeBar:false});
   const sites = [...new Set(B.rows.map(r=>r[0]))].map(n => { const rr = B.rows.filter(r=>r[0]===n);
     const med = a => { a=a.filter(x=>x!==null).sort((x,y)=>x-y); return a.length? a[Math.floor(a.length/2)] : null; };
     return {n, g:rr[0][1], din:med(rr.map(r=>r[4])), hi: 100*rr.filter(r=>r[6]!==null && r[6]>B.thr).length/Math.max(1,rr.filter(r=>r[6]!==null).length)}; });
   const tr = ['in','out'].map(g => { const ss = sites.filter(s=>s.g===g);
     return {type:'scatter', mode:'markers+text', name:GL[g], x:ss.map(s=>s.din), y:ss.map(s=>s.hi), text:ss.map(s=>s.n), textposition:'top center', textfont:{size:9},
       marker:{color:GC[g], size:10}, hovertemplate:'%{text}<br>DIN 중앙값 %{x}㎍/L<br>고농도 클로로필 %{y:.1f}%<extra></extra>'}; });
-  Plotly.newPlot('bsite', tr, {font, title:{text:'지점별: 영양염 많은 곳일수록 고농도 클로로필이 잦을까?', font:{size:13}}, margin:{l:50,r:10,t:40,b:45}, xaxis:{title:'DIN 중앙값(㎍/L, 로그)', type:'log', dtick:1}, yaxis:{title:'고농도 클로로필 비율(%)'}, showlegend:false}, {responsive:true, displayModeBar:false});
+  Plotly.newPlot('bsite', tr, {font, title:{text:'지점별: 영양염 많은 곳일수록 고농도 클로로필이 잦을까?', font:{size:13}}, margin:{l:50,r:10,t:40,b:45}, xaxis:{title:{text:'DIN 중앙값(㎍/L, 로그)'}, type:'log', dtick:1}, yaxis:{title:{text:'고농도 클로로필 비율(%)'}}, showlegend:false}, {responsive:true, displayModeBar:false});
 }
-document.getElementById('bvar').onchange = drawBusan; drawBusan(); drawBusanStatic();
+function drawBusanTemp() {
+  const L = {DIN:'질소(DIN)',DIP:'인(DIP)',Chl:'클로로필a',COD:'COD',sal:'염분'}, ks = Object.keys(L);
+  const tr = ['in','out'].map(g => ({type:'bar', orientation:'h', name:GL[g], y:ks.map(k=>L[k]), x:ks.map(k=>B.tempcorr[g][k]), marker:{color:GC[g]},
+    hovertemplate:GL[g]+'<br>수온 ↔ %{y}<br>ρ = %{x}<extra></extra>'}));
+  Plotly.newPlot('btc', tr, {font, barmode:'group', title:{text:'현장 수온과 각 변수의 상관 ρ (안쪽 vs 바깥)', font:{size:13}}, margin:{l:90,r:20,t:40,b:45},
+    xaxis:{title:{text:'수온과의 상관 ρ'}, range:[-1,1], zeroline:true, zerolinewidth:2}, yaxis:{autorange:'reversed'}, legend:{orientation:'h', y:-0.2}}, {responsive:true, displayModeBar:false});
+}
+document.getElementById('bvar').onchange = drawBusan; drawBusan(); drawBusanStatic(); drawBusanTemp();
 </script>
 </body>
 </html>
