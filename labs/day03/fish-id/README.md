@@ -6,7 +6,7 @@
 - [`train_fish_result.ipynb`](train_fish_result.ipynb): 사진만 보고 물고기 자리를 칠하는 모델(U-Net)을 40 epoch 학습한 기록. 시험 IoU 0.533
 - [`fish-id.html`](fish-id.html): 물고기 등록증 발급소 화면. [브라우저에서 바로 보기](https://r-ldo.github.io/ai-learning261221/labs/day03/fish-id/fish-id.html)
 
-발급소는 사람이 칠한 정답 그림으로 미리 계산한 판정을 보여 줍니다. 학습한 모델은 아직 연결하지 않았습니다.
+발급소는 사람이 칠한 정답 그림으로 미리 계산한 판정을 보여 줍니다. 사진을 올리면 학습한 모델이 브라우저 안에서 물고기를 찾아 심사합니다. 올린 사진은 서버로 보내지 않습니다.
 
 자료는 SUIM입니다. Islam 외(2020), Semantic Segmentation of Underwater Imagery. `SUIM.zip`은 이 저장소에 없으니 따로 받아 노트북 옆에 두고 실행하세요.
 
